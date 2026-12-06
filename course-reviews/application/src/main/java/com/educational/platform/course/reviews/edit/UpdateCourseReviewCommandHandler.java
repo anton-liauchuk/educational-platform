@@ -51,7 +51,7 @@ public class UpdateCourseReviewCommandHandler {
         }
 
         final CourseReview review = dbResult.get();
-        review.update(command);
+        review.update(command.rating(), command.comment());
         courseReviewRepository.save(review);
     }
 

@@ -4,12 +4,11 @@ import java.util.List;
 
 import jakarta.annotation.Nonnull;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import com.educational.platform.course.enrollments.CourseEnrollmentDTO;
 import com.educational.platform.course.enrollments.CourseEnrollmentRepository;
+import com.educational.platform.course.enrollments.CurrentUsername;
 
 /**
  * Query handler for getting the course enrollments.
@@ -32,8 +31,7 @@ public class ListCourseEnrollmentsQueryHandler {
 	@Nonnull
 	@PreAuthorize("hasRole('STUDENT')")
 	public List<CourseEnrollmentDTO> handle(ListCourseEnrollmentsQuery query) {
-		var principal = (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-		var username = principal.getUsername();
+		var username = CurrentUsername.get();
 
 		return repository.query(username);
 	}

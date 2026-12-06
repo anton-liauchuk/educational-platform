@@ -9,8 +9,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
 
-import com.educational.platform.courses.course.create.CreateQuizCommand;
-
 @Entity
 @DiscriminatorValue("Quiz")
 public class Quiz extends CurriculumItem {
@@ -23,9 +21,9 @@ public class Quiz extends CurriculumItem {
 		super();
 	}
 
-	public Quiz(CreateQuizCommand command, Integer serialNumber, Course course) {
-		super(command.getTitle(), command.getDescription(), course, serialNumber);
-		this.questions = command.getQuestions().stream().map(questionCommand -> new Question(questionCommand.content(), this)).collect(Collectors.toList());
+	public Quiz(String title, String description, List<String> questionContents, Integer serialNumber, Course course) {
+		super(title, description, course, serialNumber);
+		this.questions = questionContents.stream().map(content -> new Question(content, this)).collect(Collectors.toList());
 	}
 }
 

@@ -1,8 +1,6 @@
 package com.educational.platform.course.reviews;
 
 import com.educational.platform.common.domain.AggregateRoot;
-import com.educational.platform.course.reviews.create.ReviewCourseCommand;
-import com.educational.platform.course.reviews.edit.UpdateCourseReviewCommand;
 
 import jakarta.persistence.*;
 import java.util.UUID;
@@ -29,17 +27,17 @@ public class CourseReview implements AggregateRoot {
 
     }
 
-    CourseReview(ReviewCourseCommand command, Integer course, Integer reviewer) {
+    CourseReview(Double rating, String comment, Integer course, Integer reviewer) {
         this.uuid = UUID.randomUUID();
         this.course = course;
         this.reviewer = reviewer;
-        this.rating = new CourseRating(command.rating());
-        this.comment = new Comment(command.comment());
+        this.rating = new CourseRating(rating);
+        this.comment = new Comment(comment);
     }
 
-    public void update(UpdateCourseReviewCommand command) {
-        this.rating = new CourseRating(command.rating());
-        this.comment = new Comment(command.comment());
+    public void update(Double rating, String comment) {
+        this.rating = new CourseRating(rating);
+        this.comment = new Comment(comment);
     }
 
     public UUID toIdentifier() {

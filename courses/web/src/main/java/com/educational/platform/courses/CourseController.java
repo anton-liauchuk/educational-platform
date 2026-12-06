@@ -1,14 +1,11 @@
 package com.educational.platform.courses;
 
-import com.educational.platform.courses.course.CourseCannotBePublishedException;
 import com.educational.platform.courses.course.create.CreateCourseCommand;
 import com.educational.platform.courses.course.create.CreateCourseCommandHandler;
 import com.educational.platform.courses.course.publish.PublishCourseCommand;
 import com.educational.platform.courses.course.publish.PublishCourseCommandHandler;
-import com.educational.platform.web.handler.ErrorResponse;
 
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -48,11 +45,5 @@ public class CourseController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void publish(@PathVariable("uuid") UUID uuid) {
         publishCourseCommandHandler.handle(new PublishCourseCommand(uuid));
-    }
-
-    @ExceptionHandler(CourseCannotBePublishedException.class)
-    public ResponseEntity<ErrorResponse> onConflictException(Exception e) {
-        final ErrorResponse response = new ErrorResponse(e.getMessage());
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
     }
 }

@@ -2,6 +2,7 @@ package com.educational.platform.web.handler;
 
 import com.educational.platform.common.exception.RelatedResourceIsNotResolvedException;
 import com.educational.platform.common.exception.ResourceNotFoundException;
+import com.educational.platform.common.exception.StateConflictException;
 import com.educational.platform.common.exception.UnprocessableEntityException;
 import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.HttpStatus;
@@ -55,6 +56,11 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> onUnprocessableEntityException(UnprocessableEntityException e) {
         var response = new ErrorResponse(e.getMessage());
         return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(response);
+    }
+
+    @ExceptionHandler(StateConflictException.class)
+    public ResponseEntity<ErrorResponse> onStateConflict(StateConflictException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(new ErrorResponse(e.getMessage()));
     }
 
     @ExceptionHandler(Exception.class)

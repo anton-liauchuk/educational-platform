@@ -1,6 +1,9 @@
 package com.educational.platform.courses.course;
 
 import org.hibernate.query.TupleTransformer;
+import org.springframework.beans.factory.config.ConfigurableBeanFactory;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -9,6 +12,8 @@ import java.util.UUID;
 /**
  * Represents course dto result transformer.
  */
+@Component
+@Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
 public class CourseDTOResultTransformer implements TupleTransformer<CourseDTO> {
 
     private final Map<UUID, CourseDTO> courseDTOMap = new LinkedHashMap<>();

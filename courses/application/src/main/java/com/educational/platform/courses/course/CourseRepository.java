@@ -4,6 +4,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
+import com.educational.platform.courses.course.query.api.CourseLightDTO;
+import com.educational.platform.courses.course.query.api.CourseListReader;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -11,7 +14,12 @@ import org.springframework.data.repository.query.Param;
 /**
  * Represents course repository.
  */
-public interface CourseRepository extends JpaRepository<Course, Integer>, CourseRepositoryCustom {
+public interface CourseRepository extends JpaRepository<Course, Integer>, CourseRepositoryCustom, CourseListReader {
+
+    @Override
+    @Query("SELECT new com.educational.platform.courses.course.query.api.CourseLightDTO("
+            + "c.uuid, c.name, c.description, c.numberOfStudents.number) FROM Course c")
+    List<CourseLightDTO> list();
 
 	/**
 	 * Retrieves a course by its uuid.
@@ -21,16 +29,6 @@ public interface CourseRepository extends JpaRepository<Course, Integer>, Course
 	 * @throws IllegalArgumentException if {@literal uuid} is {@literal null}.
 	 */
 	Optional<Course> findByUuid(UUID uuid);
-
-	/**
-	 * Retrieves a list of course dtos.
-	 *
-	 * @return the list of course dtos.
-	 * @throws IllegalArgumentException if {@literal uuid} is {@literal null}.
-	 */
-	@Query(value = "SELECT new com.educational.platform.courses.course.CourseLightDTO(c.uuid, c.name, c.description, c.numberOfStudents) "
-			+ "FROM com.educational.platform.courses.course.Course c")
-	List<CourseLightDTO> list();
 
 	/**
 	 * Checks if passed username is an username of teacher of course.

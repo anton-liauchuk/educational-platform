@@ -1,7 +1,5 @@
 package com.educational.platform.course.enrollments;
 
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import com.educational.platform.course.enrollments.student.Student;
@@ -25,8 +23,7 @@ public class CurrentUserAsStudent {
      * @return teacher.
      */
     public Student userAsStudent() {
-        var principal = (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        var username = principal.getUsername();
+        var username = CurrentUsername.get();
 
         return studentRepository.findByUsername(username);
     }

@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.validation.ConstraintViolationException;
+import jakarta.validation.Validator;
 import java.util.UUID;
 
 /**
@@ -21,10 +22,12 @@ public class ReviewCourseCommandHandler {
 
     private final CourseReviewRepository courseReviewRepository;
     private final CourseReviewFactory courseReviewFactory;
+    private final Validator validator;
 
-    public ReviewCourseCommandHandler(CourseReviewRepository courseReviewRepository, CourseReviewFactory courseReviewFactory) {
+    public ReviewCourseCommandHandler(CourseReviewRepository courseReviewRepository, CourseReviewFactory courseReviewFactory, Validator validator) {
         this.courseReviewRepository = courseReviewRepository;
         this.courseReviewFactory = courseReviewFactory;
+        this.validator = validator;
     }
 
     /**
@@ -37,7 +40,12 @@ public class ReviewCourseCommandHandler {
      */
     @Nonnull
     public UUID handle(ReviewCourseCommand command) {
-        final CourseReview courseReview = courseReviewFactory.createFrom(command);
+        var violations = validator.validate(command);
+        if (!violations.isEmpty()) {
+            throw new ConstraintViolationException(violations);
+        }
+
+        final CourseReview courseReview = courseReviewFactory.create(command.courseId(), command.rating(), command.comment());
         courseReviewRepository.save(courseReview);
 
         return courseReview.toIdentifier();

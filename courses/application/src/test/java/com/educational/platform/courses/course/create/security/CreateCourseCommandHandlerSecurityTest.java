@@ -1,7 +1,7 @@
 package com.educational.platform.courses.course.create.security;
 
 import com.educational.platform.courses.course.Course;
-import com.educational.platform.courses.course.CourseFactory;
+import com.educational.platform.courses.course.create.CourseFactory;
 import com.educational.platform.courses.course.CourseRepository;
 import com.educational.platform.courses.course.create.CreateCourseCommand;
 import com.educational.platform.courses.course.create.CreateCourseCommandHandler;

@@ -2,7 +2,7 @@ package com.educational.platform.courses.course.approve.security;
 
 import com.educational.platform.courses.course.ApprovalStatus;
 import com.educational.platform.courses.course.Course;
-import com.educational.platform.courses.course.CourseFactory;
+import com.educational.platform.courses.course.create.CourseFactory;
 import com.educational.platform.courses.course.CourseRepository;
 import com.educational.platform.courses.course.approve.SendCourseToApproveCommand;
 import com.educational.platform.courses.course.approve.SendCourseToApproveCommandHandler;

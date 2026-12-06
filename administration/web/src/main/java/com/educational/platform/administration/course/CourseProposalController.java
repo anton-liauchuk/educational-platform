@@ -6,9 +6,7 @@ import com.educational.platform.administration.course.decline.DeclineCoursePropo
 import com.educational.platform.administration.course.decline.DeclineCourseProposalCommandHandler;
 import com.educational.platform.administration.course.query.ListCourseProposalsQuery;
 import com.educational.platform.administration.course.query.ListCourseProposalsQueryHandler;
-import com.educational.platform.web.handler.ErrorResponse;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -49,11 +47,5 @@ public class CourseProposalController {
     @ResponseStatus(HttpStatus.OK)
     public List<CourseProposalDTO> courseProposals() {
         return listCourseProposalsQueryHandler.handle(new ListCourseProposalsQuery());
-    }
-
-    @ExceptionHandler({CourseProposalAlreadyDeclinedException.class, CourseProposalAlreadyApprovedException.class})
-    public ResponseEntity<ErrorResponse> onConflictException(Exception e) {
-        final ErrorResponse response = new ErrorResponse(e.getMessage());
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(response);
     }
 }
