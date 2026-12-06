@@ -104,7 +104,7 @@ public class Course implements AggregateRoot {
 
 	//todo how it works in concurrency
 	public void increaseNumberOfStudents() {
-		numberOfStudents = new NumberOfStudents(numberOfStudents.number() + 1);
+		numberOfStudents = numberOfStudents.increment();
 	}
 
 	public UUID toIdentity() {

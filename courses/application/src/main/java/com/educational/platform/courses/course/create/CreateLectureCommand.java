@@ -1,5 +1,8 @@
 package com.educational.platform.courses.course.create;
 
+import com.educational.platform.courses.course.Course;
+import com.educational.platform.courses.course.Lecture;
+
 public class CreateLectureCommand extends CreateCurriculumItemCommand {
 
     private final String text;
@@ -7,6 +10,11 @@ public class CreateLectureCommand extends CreateCurriculumItemCommand {
     public CreateLectureCommand(String title, String description, Integer serialNumber, String text) {
         super(title, description, serialNumber);
         this.text = text;
+    }
+
+    @Override
+    public Lecture createItem(Course course) {
+        return new Lecture(this, getSerialNumber(), course);
     }
 
     public static CreateLectureCommandBuilder builder() {

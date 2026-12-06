@@ -2,6 +2,9 @@ package com.educational.platform.courses.course.create;
 
 import java.util.List;
 
+import com.educational.platform.courses.course.Course;
+import com.educational.platform.courses.course.Quiz;
+
 public class CreateQuizCommand extends CreateCurriculumItemCommand {
 
 	private final String text;
@@ -19,6 +22,11 @@ public class CreateQuizCommand extends CreateCurriculumItemCommand {
 
 	public List<CreateQuestionCommand> getQuestions() {
 		return questions;
+	}
+
+	@Override
+	public Quiz createItem(Course course) {
+		return new Quiz(this, getSerialNumber(), course);
 	}
 
 	public static CreateQuizCommandBuilder builder() {

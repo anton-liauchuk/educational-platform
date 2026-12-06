@@ -5,7 +5,6 @@ import com.educational.platform.course.reviews.*;
 import com.educational.platform.course.reviews.course.ReviewableCourse;
 import com.educational.platform.course.reviews.course.ReviewableCourseRepository;
 import com.educational.platform.course.reviews.course.create.CreateReviewableCourseCommand;
-import com.educational.platform.course.reviews.create.ReviewCourseCommand;
 import com.educational.platform.course.reviews.reviewer.Reviewer;
 import com.educational.platform.course.reviews.reviewer.create.CreateReviewerCommand;
 import org.assertj.core.api.ThrowableAssert;
@@ -46,7 +45,7 @@ public class UpdateCourseReviewCommandHandlerTest {
     @BeforeEach
     void setUp() {
         final Validator validator = Validation.buildDefaultValidatorFactory().getValidator();
-        courseReviewFactory = new CourseReviewFactory(validator, currentUserAsReviewer, reviewableCourseRepository);
+        courseReviewFactory = new CourseReviewFactory(currentUserAsReviewer, reviewableCourseRepository);
         sut = new UpdateCourseReviewCommandHandler(validator, courseReviewRepository);
     }
 
@@ -105,8 +104,7 @@ public class UpdateCourseReviewCommandHandlerTest {
         final Reviewer reviewer = new Reviewer(new CreateReviewerCommand(reviewerUsername));
         when(currentUserAsReviewer.userAsReviewer()).thenReturn(reviewer);
 
-        final ReviewCourseCommand reviewCourseCommand = new ReviewCourseCommand(courseId, 4.0, "comment");
-        final CourseReview courseReview = courseReviewFactory.createFrom(reviewCourseCommand);
+        final CourseReview courseReview = courseReviewFactory.create(courseId, 4.0, "comment");
         final UUID uuid = (UUID) ReflectionTestUtils.getField(courseReview, "uuid");
         when(courseReviewRepository.findByUuid(uuid)).thenReturn(Optional.of(courseReview));
         return uuid;

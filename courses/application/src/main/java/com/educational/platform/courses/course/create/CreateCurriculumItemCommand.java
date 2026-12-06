@@ -1,5 +1,8 @@
 package com.educational.platform.courses.course.create;
 
+import com.educational.platform.courses.course.Course;
+import com.educational.platform.courses.course.CurriculumItem;
+
 public abstract class CreateCurriculumItemCommand {
 
 	private final String title;
@@ -23,4 +26,11 @@ public abstract class CreateCurriculumItemCommand {
 	public Integer getSerialNumber() {
 		return serialNumber;
 	}
+
+    /**
+     * Creates the item for this command. Legacy commands without an item return null.
+     */
+    public CurriculumItem createItem(Course course) {
+        return null;
+    }
 }

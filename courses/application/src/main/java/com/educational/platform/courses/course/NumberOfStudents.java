@@ -8,5 +8,7 @@ import jakarta.persistence.Embeddable;
  */
 @Embeddable
 public record NumberOfStudents(int number) implements ValueObject {
-
+    public NumberOfStudents increment() {
+        return new NumberOfStudents(number + 1);
+    }
 }
