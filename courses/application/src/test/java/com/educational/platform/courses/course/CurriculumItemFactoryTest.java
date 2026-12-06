@@ -1,6 +1,7 @@
 package com.educational.platform.courses.course;
 
 import com.educational.platform.courses.course.create.CreateCurriculumItemCommand;
+import com.educational.platform.courses.course.create.CurriculumItemFactory;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;

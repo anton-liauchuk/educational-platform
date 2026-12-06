@@ -26,7 +26,8 @@ public class CreateQuizCommand extends CreateCurriculumItemCommand {
 
 	@Override
 	public Quiz createItem(Course course) {
-		return new Quiz(this, getSerialNumber(), course);
+		return new Quiz(getTitle(), getDescription(), questions.stream().map(CreateQuestionCommand::content).toList(),
+				getSerialNumber(), course);
 	}
 
 	public static CreateQuizCommandBuilder builder() {

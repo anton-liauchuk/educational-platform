@@ -14,7 +14,7 @@ public class CreateLectureCommand extends CreateCurriculumItemCommand {
 
     @Override
     public Lecture createItem(Course course) {
-        return new Lecture(this, getSerialNumber(), course);
+        return new Lecture(getTitle(), getDescription(), text, getSerialNumber(), course);
     }
 
     public static CreateLectureCommandBuilder builder() {

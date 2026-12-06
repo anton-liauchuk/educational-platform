@@ -1,5 +1,6 @@
 package com.educational.platform.courses.course.publish;
 
+import com.educational.platform.courses.course.create.CourseFactory;
 import com.educational.platform.common.exception.ResourceNotFoundException;
 import com.educational.platform.courses.course.*;
 import com.educational.platform.courses.course.create.CreateCourseCommand;

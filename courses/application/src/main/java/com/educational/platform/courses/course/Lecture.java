@@ -3,8 +3,6 @@ package com.educational.platform.courses.course;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 
-import com.educational.platform.courses.course.create.CreateLectureCommand;
-
 @Entity
 @DiscriminatorValue("Lecture")
 public class Lecture extends CurriculumItem {
@@ -16,9 +14,9 @@ public class Lecture extends CurriculumItem {
 		super();
 	}
 
-	public Lecture(CreateLectureCommand command, Integer serialNumber, Course course) {
-		super(command.getTitle(), command.getDescription(), course, serialNumber);
-		this.content = command.getText();
+	public Lecture(String title, String description, String text, Integer serialNumber, Course course) {
+		super(title, description, course, serialNumber);
+		this.content = text;
 	}
 }
 

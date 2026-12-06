@@ -2,7 +2,7 @@ package com.educational.platform.courses.course;
 
 import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
+import java.util.function.Function;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -15,7 +15,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 
 import com.educational.platform.common.domain.AggregateRoot;
-import com.educational.platform.courses.course.create.CreateCourseCommand;
 
 /**
  * Represents Course domain model.
@@ -51,22 +50,18 @@ public class Course implements AggregateRoot {
 
 	}
 
-	// todo remove public access + architecture tests
-	public Course(CreateCourseCommand command, Integer teacher) {
+	public Course(String name, String description, Integer teacher,
+			  Function<Course, List<CurriculumItem>> createCurriculum) {
 		this.uuid = UUID.randomUUID();
-		this.name = command.name();
-		this.description = command.description();
+		this.name = name;
+		this.description = description;
 		this.rating = new CourseRating(0);
 		this.numberOfStudents = new NumberOfStudents(0);
 		this.publishStatus = PublishStatus.DRAFT;
 		this.approvalStatus = ApprovalStatus.NOT_SENT_FOR_APPROVAL;
 		this.teacher = teacher;
-		if (command.curriculumItems() != null) {
-			this.curriculumItems = command
-					.curriculumItems()
-					.stream()
-					.map(item -> CurriculumItemFactory.createFrom(item, this))
-					.collect(Collectors.toList());
+		if (createCurriculum != null) {
+			this.curriculumItems = createCurriculum.apply(this);
 		}
 	}
 

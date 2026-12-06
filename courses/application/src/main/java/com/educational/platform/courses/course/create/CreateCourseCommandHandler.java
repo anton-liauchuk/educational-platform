@@ -1,7 +1,6 @@
 package com.educational.platform.courses.course.create;
 
 import com.educational.platform.courses.course.Course;
-import com.educational.platform.courses.course.CourseFactory;
 import com.educational.platform.courses.course.CourseRepository;
 
 import jakarta.annotation.Nonnull;

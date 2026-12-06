@@ -2,6 +2,10 @@ package com.educational.platform.courses.course;
 
 
 import com.educational.platform.courses.course.create.CreateCourseCommand;
+import com.educational.platform.courses.course.create.CourseFactory;
+import com.educational.platform.courses.course.create.CreateLectureCommand;
+import com.educational.platform.courses.course.create.CreateQuestionCommand;
+import com.educational.platform.courses.course.create.CreateQuizCommand;
 import com.educational.platform.courses.teacher.Teacher;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -14,6 +18,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
+import org.springframework.test.util.ReflectionTestUtils;
+
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -52,6 +59,35 @@ public class CourseFactoryTest {
         assertThat(course)
                 .hasFieldOrPropertyWithValue("name", "name")
                 .hasFieldOrPropertyWithValue("description", "description");
+    }
+
+
+    @Test
+    void createFrom_mixedCurriculum_preservesItemsAndTheirOwner() {
+        var teacher = mock(Teacher.class);
+        when(currentUserAsTeacher.userAsTeacher()).thenReturn(teacher);
+        when(teacher.getId()).thenReturn(15);
+
+        var lecture = new CreateLectureCommand("Lecture", "Reading", 1, "Content");
+        var quiz = new CreateQuizCommand(List.of(new CreateQuestionCommand("Question")),
+                "Quiz", "Practice", 2, "");
+        var command = new CreateCourseCommand("Course", "Description", List.of(lecture, quiz));
+
+        var course = sut.createFrom(command);
+
+        var items = (List<?>) ReflectionTestUtils
+                .getField(course, "curriculumItems");
+        assertThat(items).hasSize(2);
+        assertThat(items.get(0)).isInstanceOf(Lecture.class)
+                .hasFieldOrPropertyWithValue("course", course)
+                .hasFieldOrPropertyWithValue("content", "Content");
+        assertThat(items.get(1)).isInstanceOf(Quiz.class)
+                .hasFieldOrPropertyWithValue("course", course);
+        var questions = (List<?>) ReflectionTestUtils
+                .getField(items.get(1), "questions");
+        assertThat(questions).hasSize(1);
+        assertThat(questions.getFirst()).hasFieldOrPropertyWithValue("content", "Question")
+                .hasFieldOrPropertyWithValue("quiz", items.get(1));
     }
 
 

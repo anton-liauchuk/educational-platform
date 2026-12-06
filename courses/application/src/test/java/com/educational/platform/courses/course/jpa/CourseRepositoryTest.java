@@ -7,7 +7,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 
 import com.educational.platform.courses.course.Course;
 import com.educational.platform.courses.course.CourseRepository;
-import com.educational.platform.courses.course.create.CreateCourseCommand;
 import com.educational.platform.courses.teacher.Teacher;
 import com.educational.platform.courses.teacher.TeacherRepository;
 import com.educational.platform.courses.teacher.create.CreateTeacherCommand;
@@ -30,8 +29,8 @@ public class CourseRepositoryTest {
 		var createTeacherCommand = new CreateTeacherCommand(TEACHER);
 		var teacher = new Teacher(createTeacherCommand);
 		teacherRepository.save(teacher);
-		var createCourseCommand = CreateCourseCommand.builder().name("name").description("description").build();
-		var course = new Course(createCourseCommand, teacher.getId());
+
+		var course = new Course("name", "description", teacher.getId(), null);
 		courseRepository.save(course);
 
 		// when

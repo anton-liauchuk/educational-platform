@@ -1,9 +1,6 @@
 package com.educational.platform.courses.course;
 
 
-import com.educational.platform.courses.course.create.CreateCourseCommand;
-import com.educational.platform.courses.teacher.Teacher;
-import com.educational.platform.courses.teacher.create.CreateTeacherCommand;
 import org.assertj.core.api.ThrowableAssert;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
@@ -18,13 +15,8 @@ public class CourseTest {
     @Test
     void approve_approvedStatus() {
         // given
-        final CreateCourseCommand createCourseCommand = CreateCourseCommand.builder()
-                .name("name")
-                .description("description")
-                .build();
-        var createTeacherCommand = new CreateTeacherCommand("username");
-        var teacher = new Teacher(createTeacherCommand);
-        final Course course = new Course(createCourseCommand, TEACHER_ID);
+
+        final Course course = new Course("name", "description", TEACHER_ID, null);
 
         // when
         course.approve();
@@ -37,13 +29,8 @@ public class CourseTest {
     @Test
     void decline_declinedStatus() {
         // given
-        final CreateCourseCommand createCourseCommand = CreateCourseCommand.builder()
-                .name("name")
-                .description("description")
-                .build();
-        var createTeacherCommand = new CreateTeacherCommand("username");
-        var teacher = new Teacher(createTeacherCommand);
-        final Course course = new Course(createCourseCommand, TEACHER_ID);
+
+        final Course course = new Course("name", "description", TEACHER_ID, null);
 
         // when
         course.decline();
@@ -56,13 +43,8 @@ public class CourseTest {
     @Test
     void publish_approvedCourse_publishedStatus() {
         // given
-        final CreateCourseCommand createCourseCommand = CreateCourseCommand.builder()
-                .name("name")
-                .description("description")
-                .build();
-        var createTeacherCommand = new CreateTeacherCommand("username");
-        var teacher = new Teacher(createTeacherCommand);
-        final Course course = new Course(createCourseCommand, TEACHER_ID);
+
+        final Course course = new Course("name", "description", TEACHER_ID, null);
         course.approve();
 
         // when
@@ -76,13 +58,8 @@ public class CourseTest {
     @Test
     void publish_notApprovedCourse_courseCannotBePublishedException() {
         // given
-        final CreateCourseCommand createCourseCommand = CreateCourseCommand.builder()
-                .name("name")
-                .description("description")
-                .build();
-        var createTeacherCommand = new CreateTeacherCommand("username");
-        var teacher = new Teacher(createTeacherCommand);
-        final Course course = new Course(createCourseCommand, TEACHER_ID);
+
+        final Course course = new Course("name", "description", TEACHER_ID, null);
         ReflectionTestUtils.setField(course, "id", 15);
 
         // when
@@ -95,15 +72,10 @@ public class CourseTest {
     @Test
     void create_validCommand_createdCourse() {
         // given
-        final CreateCourseCommand command = CreateCourseCommand.builder()
-                .name("name")
-                .description("description")
-                .build();
-        var createTeacherCommand = new CreateTeacherCommand("username");
-        var teacher = new Teacher(createTeacherCommand);
+
 
         // when
-        final Course course = new Course(command, TEACHER_ID);
+        final Course course = new Course("name", "description", TEACHER_ID, null);
 
         // then
         assertThat(course)
@@ -116,13 +88,8 @@ public class CourseTest {
     @Test
     void sendToApprove_courseAlreadyApproved_courseAlreadyApprovedException() {
         // given
-        final CreateCourseCommand command = CreateCourseCommand.builder()
-                .name("name")
-                .description("description")
-                .build();
-        var createTeacherCommand = new CreateTeacherCommand("username");
-        var teacher = new Teacher(createTeacherCommand);
-        final Course course = new Course(command, TEACHER_ID);
+
+        final Course course = new Course("name", "description", TEACHER_ID, null);
         ReflectionTestUtils.setField(course, "id", 15);
         ReflectionTestUtils.setField(course, "approvalStatus", ApprovalStatus.APPROVED);
 
@@ -136,13 +103,8 @@ public class CourseTest {
     @Test
     void sendToApprove_waitingForApprovalStatus() {
         // given
-        final CreateCourseCommand command = CreateCourseCommand.builder()
-                .name("name")
-                .description("description")
-                .build();
-        var createTeacherCommand = new CreateTeacherCommand("username");
-        var teacher = new Teacher(createTeacherCommand);
-        final Course course = new Course(command, TEACHER_ID);
+
+        final Course course = new Course("name", "description", TEACHER_ID, null);
         ReflectionTestUtils.setField(course, "id", 15);
 
         // when
