@@ -5,8 +5,8 @@ import java.util.List;
 import jakarta.annotation.Nonnull;
 import org.springframework.stereotype.Component;
 
-import com.educational.platform.courses.course.CourseLightDTO;
-import com.educational.platform.courses.course.CourseListReader;
+import com.educational.platform.courses.course.query.api.CourseLightDTO;
+import com.educational.platform.courses.course.query.api.CourseListReader;
 
 /**
  * Query handler for getting the list of courses.

@@ -41,4 +41,19 @@ public class CourseRepositoryTest {
 		assertThat(result.get()).hasFieldOrPropertyWithValue("name", "name").hasFieldOrPropertyWithValue("description", "description");
 	}
 
+    @Test
+    void list_projectsStudentCountWithoutExposingTheDomainValueObject() {
+        var teacher = teacherRepository.save(new Teacher(new CreateTeacherCommand(TEACHER)));
+        var course = new Course("Listed course", "Description", teacher.getId(), null);
+        course.increaseNumberOfStudents();
+        courseRepository.saveAndFlush(course);
+
+        assertThat(courseRepository.list()).singleElement().satisfies(item -> {
+            assertThat(item.uuid()).isEqualTo(course.toIdentity());
+            assertThat(item.name()).isEqualTo("Listed course");
+            assertThat(item.description()).isEqualTo("Description");
+            assertThat(item.numberOfStudents()).isEqualTo(1);
+        });
+    }
+
 }

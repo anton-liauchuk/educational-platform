@@ -89,10 +89,6 @@ public class Course implements AggregateRoot {
 		publishStatus = PublishStatus.PUBLISHED;
 	}
 
-	public void archive() {
-		publishStatus = PublishStatus.ARCHIVED;
-	}
-
 	public void updateRating(double value) {
 		rating = new CourseRating(value);
 	}
