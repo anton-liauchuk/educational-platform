@@ -64,4 +64,19 @@ public class CourseApiTest {
                 .then()
                 .statusCode(HttpStatus.NO_CONTENT.value());
     }
+
+    @Test
+    @Sql(scripts = "classpath:insert_data.sql", statements =
+            "UPDATE course SET approval_status = 'NOT_SENT_FOR_APPROVAL'")
+    void publish_unapprovedCourse_usesSharedConflictResponse() {
+        var token = SignUpHelper.signUpTeacher();
+        given()
+                .contentType(ContentType.JSON)
+                .header("Authorization", "Bearer " + token)
+                .when()
+                .put("/courses/{uuid}/publish-status", UUID.fromString("123e4567-e89b-12d3-a456-426655440001"))
+                .then()
+                .statusCode(HttpStatus.CONFLICT.value())
+                .body("errors[0]", org.hamcrest.Matchers.containsString("cannot be published"));
+    }
 }

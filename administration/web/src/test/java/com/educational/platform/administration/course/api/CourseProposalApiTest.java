@@ -52,4 +52,14 @@ public class CourseProposalApiTest {
                 .statusCode(HttpStatus.NO_CONTENT.value());
     }
 
+
+    @Test
+    void approve_twice_usesSharedConflictResponse() {
+        var uuid = UUID.fromString("123e4567-e89b-12d3-a456-426655440001");
+        given().put("/administration/course-proposals/{uuid}/approval-status", uuid)
+                .then().statusCode(HttpStatus.NO_CONTENT.value());
+        given().put("/administration/course-proposals/{uuid}/approval-status", uuid)
+                .then().statusCode(HttpStatus.CONFLICT.value())
+                .body("errors[0]", org.hamcrest.Matchers.containsString("was already approved"));
+    }
 }

@@ -6,13 +6,16 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import com.educational.platform.courses.course.Course;
+import com.educational.platform.courses.course.CourseDTOResultTransformer;
 import com.educational.platform.courses.course.CourseRepository;
 import com.educational.platform.courses.teacher.Teacher;
 import com.educational.platform.courses.teacher.TeacherRepository;
 import com.educational.platform.courses.teacher.create.CreateTeacherCommand;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import org.springframework.context.annotation.Import;
 
 @DataJpaTest
+@Import(CourseDTOResultTransformer.class)
 public class CourseRepositoryTest {
 
 	private static final String TEACHER = "teacher";
